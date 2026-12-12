@@ -1,0 +1,328 @@
+{
+  "name": "Timefall · 时间雨",
+  "short": "timefall",
+  "version": "1.0.0",
+  "description": "晴雨双景、细点阵地图、实时吞吐山脊与节点历史。支持中英切换、移动端与音乐控台。",
+  "author": "sanqixy-sudo",
+  "url": "https://github.com/sanqixy-sudo/monitor-theme-timefall",
+  "config": [
+    {
+      "type": "title",
+      "label": "站点名称与章节显隐"
+    },
+    {
+      "key": "custom_title",
+      "type": "string",
+      "label": "自定义站点显示名称",
+      "default": "",
+      "help": "留空时显示探针站点名称。"
+    },
+    {
+      "key": "announcement",
+      "type": "string",
+      "label": "首页公告 / 维护提示",
+      "default": "",
+      "help": "可选，显示在首页状态语下方的蓝光提示条，适合发布维护通知或站点简介。"
+    },
+    {
+      "key": "footer_text",
+      "type": "string",
+      "label": "页脚附加文字",
+      "default": "",
+      "help": "可选，追加在页面底部的自定义版权说明或备案号。"
+    },
+    {
+      "key": "intro_animation",
+      "type": "select",
+      "label": "首页进场动画",
+      "default": "links",
+      "help": "links 为节点连线，off 关闭。数据就绪立即显示，遵循系统减少动态效果设置。",
+      "options": [
+        {
+          "value": "links",
+          "label": "节点连线"
+        },
+        {
+          "value": "off",
+          "label": "关闭"
+        }
+      ]
+    },
+    {
+      "key": "show_map_chapter",
+      "type": "boolean",
+      "label": "显示第一章「地图」",
+      "default": true,
+      "help": "关闭后隐藏全球点阵地图章节及对应底栏入口。"
+    },
+    {
+      "key": "show_weather_chapter",
+      "type": "boolean",
+      "label": "显示第二章「流量（吞吐山脊）」",
+      "default": true,
+      "help": "关闭后隐藏全站 30 分钟聚合吞吐山脊图章节及对应底栏入口。"
+    },
+    {
+      "key": "show_servers_chapter",
+      "type": "boolean",
+      "label": "显示第三章「服务器」",
+      "default": true,
+      "help": "关闭后隐藏服务器状态卡片/列表总览章节及对应底栏入口。"
+    },
+    {
+      "type": "title",
+      "label": "场景与壁纸"
+    },
+    {
+      "key": "weather",
+      "type": "select",
+      "label": "默认天气",
+      "default": "auto",
+      "help": "auto 随机选择晴雨场景，节点掉线时自动转为时间雨；访客也可在底栏手动切换。",
+      "options": [
+        {
+          "value": "auto",
+          "label": "自动"
+        },
+        {
+          "value": "clear",
+          "label": "晴天"
+        },
+        {
+          "value": "rain",
+          "label": "雨天"
+        }
+      ]
+    },
+    {
+      "key": "wallpaper_preset",
+      "type": "select",
+      "label": "内置壁纸预设",
+      "default": "meridian",
+      "help": "meridian = Meridian 原版时间雨场景（青翠山谷 / 五人悬空暗色海岸）；scenic = 冰川山谷与风暴玄武岩海岸。",
+      "options": [
+        {
+          "value": "meridian",
+          "label": "meridian"
+        },
+        {
+          "value": "scenic",
+          "label": "scenic"
+        }
+      ]
+    },
+    {
+      "key": "wallpaper_source",
+      "type": "select",
+      "label": "默认壁纸来源",
+      "default": "cdn",
+      "help": "cdn 使用原版晴雨图床，local 使用内置图片。自定义直链优先，冰川海岸预设默认使用本地图片。",
+      "options": [
+        {
+          "value": "cdn",
+          "label": "CDN"
+        },
+        {
+          "value": "local",
+          "label": "本地"
+        }
+      ]
+    },
+    {
+      "key": "wallpaper_clear_url",
+      "type": "string",
+      "label": "自定义晴天壁纸 URL",
+      "default": "",
+      "help": "填写直链覆盖晴天壁纸，留空跟随默认壁纸来源。"
+    },
+    {
+      "key": "wallpaper_rain_url",
+      "type": "string",
+      "label": "自定义雨天壁纸 URL",
+      "default": "",
+      "help": "留空跟随默认壁纸来源；若希望晴雨共用同一张壁纸，将此项与晴天壁纸填为相同链接即可。"
+    },
+    {
+      "key": "wallpaper_local_fallback",
+      "type": "boolean",
+      "label": "壁纸加载失败时使用本地图片",
+      "default": true,
+      "help": "图床或自定义图片加载失败、超时时使用内置壁纸。关闭后保留深蓝渐变背景。"
+    },
+    {
+      "key": "wallpaper_fallback_timeout",
+      "type": "number",
+      "label": "壁纸超时时间（秒）",
+      "default": 4,
+      "help": "等待外链图片的时间，范围 2–15 秒。不会延迟节点数据显示。"
+    },
+    {
+      "key": "rain_effect",
+      "type": "boolean",
+      "label": "启用时间雨滴动画",
+      "default": true,
+      "help": "在雨天场景叠加三层风向雨丝与落水涟漪 Canvas 动画。"
+    },
+    {
+      "key": "ambient_fx",
+      "type": "boolean",
+      "label": "启用漂浮粒子与离线手印",
+      "default": true,
+      "help": "开启背景淡蓝漂浮微粒，以及节点离线时游走的黑色焦油手印特效。"
+    },
+    {
+      "type": "title",
+      "label": "背景音乐与歌单"
+    },
+    {
+      "key": "bgm_enabled",
+      "type": "boolean",
+      "label": "默认启用背景音乐",
+      "default": true,
+      "help": "打开页面尝试自动播放并平滑淡入（若浏览器拦截自动播放，将在首次点击或按键时无缝唤醒）；访客可在底栏随时静音或调节音量。"
+    },
+    {
+      "key": "bgm_source",
+      "type": "select",
+      "label": "默认音源模式",
+      "default": "cdn",
+      "help": "cdn = 默认使用内置 4 首 Death Stranding / Low Roar CDN 歌单（支持切歌连播）；local = 仅使用主题包内置本地单曲（不请求外网）。下方填写自定义歌单时以自定义为准。",
+      "options": [
+        {
+          "value": "cdn",
+          "label": "CDN"
+        },
+        {
+          "value": "local",
+          "label": "本地"
+        }
+      ]
+    },
+    {
+      "key": "bgm_shuffle",
+      "type": "boolean",
+      "label": "默认开启随机播放",
+      "default": false,
+      "help": "开启后在多曲目歌单中随机选择首曲并随机连播（避免连续重复）；访客可在底栏音乐控台随时点击随机按钮切换。"
+    },
+    {
+      "key": "bgm_local_fallback",
+      "type": "boolean",
+      "label": "外链超时/失败自动回退本地音乐",
+      "default": true,
+      "help": "开启后，若 CDN 或自定义外链音乐报错或在检测时间内未能缓冲就绪，自动无感切回主题内置本地音频播放。"
+    },
+    {
+      "key": "bgm_fallback_timeout",
+      "type": "number",
+      "label": "外链缓冲超时检测时间（秒）",
+      "default": 6,
+      "help": "等待外链/CDN 音频缓冲就绪的最长秒数（范围 2–30 秒，默认 6 秒），超时且开启回退开关时自动切换本地音频。"
+    },
+    {
+      "key": "bgm_volume",
+      "type": "number",
+      "label": "默认初始音量（0-100）",
+      "default": 45,
+      "help": "首次访问时的默认播放音量百分比（访客在页面中手动调节后将优先保留访客设置）。"
+    },
+    {
+      "key": "bgm_custom_start",
+      "type": "number",
+      "label": "自定义音乐起播时间（秒）",
+      "default": 0,
+      "help": "默认首曲已直接裁剪自原曲第 27 秒起播；此项仅在使用下方「自定义背景音乐 / 歌单」时生效（留 0 从头播放）。"
+    },
+    {
+      "key": "bgm_url",
+      "type": "text",
+      "label": "自定义背景音乐 / 歌单（支持多行）",
+      "default": "",
+      "help": "填写一个音频地址，或每行一首，按主题播放器支持的列表格式填写。"
+    },
+    {
+      "type": "title",
+      "label": "地图与定位"
+    },
+    {
+      "key": "ip_geolocation",
+      "type": "boolean",
+      "label": "同步公开节点城市（可选）",
+      "default": false,
+      "help": "仅站长登录后生效。首次在主题前台确认后，浏览器将公开节点的公网 IP 发给 ip.sb、ipwho.is、ipinfo.io 或 ipapi.co 查询，公开保存城市和近似坐标。隐藏节点不参与。"
+    },
+    {
+      "key": "hub_location",
+      "type": "string",
+      "label": "面板坐标",
+      "default": "",
+      "help": "填写 纬度,经度（如 35.68,139.76），在地图上绘制面板与节点之间的连线。"
+    },
+    {
+      "key": "custom_coordinates",
+      "type": "text",
+      "label": "节点位置覆盖",
+      "default": "",
+      "help": "可直接使用前台站长设置中的地图选城。也可填 JSON，以节点 ID 或名称为键，值为城市名或 [纬度,经度]。"
+    },
+    {
+      "type": "title",
+      "label": "服务器总览与阈值"
+    },
+    {
+      "key": "show_card_ping",
+      "type": "boolean",
+      "label": "卡片显示三网延迟与丢包",
+      "default": true,
+      "help": "存在实际探测数据时，在卡片显示运营商延迟与丢包。"
+    },
+    {
+      "key": "default_server_view",
+      "type": "select",
+      "label": "服务器总览默认视图",
+      "default": "cards",
+      "help": "cards = 三列网格卡片；list = 紧凑数据表格。访客手动切换后会在当前浏览器记住选择。",
+      "options": [
+        {
+          "value": "cards",
+          "label": "卡片"
+        },
+        {
+          "value": "list",
+          "label": "列表"
+        }
+      ]
+    },
+    {
+      "key": "server_all_grouping",
+      "type": "boolean",
+      "label": "「全部」视图按分组分块展示",
+      "default": false,
+      "help": "默认关闭：选中「全部」时直接连续平铺全部节点（仍可通过上方分组标签筛选）；开启后在「全部」视图内按分组标题分段展示。"
+    },
+    {
+      "key": "server_sort",
+      "type": "select",
+      "label": "服务器排序方式",
+      "default": "name",
+      "help": "name = 按节点名称 A-Z 自然排序（默认）；weight = 按 探针 后台节点权重升序排列。",
+      "options": [
+        {
+          "value": "name",
+          "label": "名称"
+        },
+        {
+          "value": "weight",
+          "label": "权重"
+        }
+      ]
+    },
+    {
+      "key": "warn_threshold",
+      "type": "number",
+      "label": "高负载预警阈值（%）",
+      "default": 80,
+      "help": "节点 CPU、内存或磁盘任一项达到该百分比时标记为琥珀色预警状态。"
+    }
+  ]
+}

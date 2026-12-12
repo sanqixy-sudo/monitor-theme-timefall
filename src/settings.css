@@ -1,0 +1,44 @@
+.tf-config,.tf-challenge,.tf-notice{
+  color-scheme:dark; color:#e0edff; border:1px solid #547196; background:#0b1422f7;
+  font:14px/1.6 system-ui,sans-serif; box-shadow:0 12px 55px #0008; backdrop-filter:blur(22px)
+}
+.tf-config[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(650px,94vw);height:min(790px,90dvh);padding:0;margin:auto}
+.tf-config::backdrop,.tf-challenge::backdrop{background:#020711b8}
+.tf-challenge{margin:auto;padding:8px}
+.tf-config :is(header,footer),.tf-row,.tf-config label,.tf-notice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tf-config :is(header,footer){padding:13px 18px;background:#172334;letter-spacing:.09em}
+.tf-fields{overflow:auto;overscroll-behavior:contain;padding:6px 20px 24px}
+.tf-fields details{border-bottom:1px solid #9abfff35;padding-bottom:6px}
+.tf-fields summary{padding:14px 0 10px;color:#a9cfff;cursor:pointer;letter-spacing:.09em}
+.tf-fields label{padding:12px 0}
+.tf-fields small,.tf-fields p{display:block; color:#9fb0c4; margin:5px 0 10px;font-size:12px}
+.tf-fields canvas{display:block;width:100%;height:118px;object-fit:contain;background:#070d15;margin-top:12px}
+.tf-config :is(input,textarea,select,button),.tf-edit,.tf-notice button{
+  border:1px solid #496789;background:#101f32;color:#dcecff;min-height:36px;border-radius:2px;padding:6px 10px;
+  font:inherit;min-width:0;accent-color:#87baff
+}
+.tf-config :is(input,textarea,select){width:100%}
+.tf-config label :is(input,textarea,select){width:36%;flex-shrink:0}
+.tf-config input[type=checkbox]{width:20px;cursor:pointer}
+.tf-config button,.tf-edit,.tf-notice button{cursor:pointer;white-space:nowrap}
+.tf-config button:hover,.tf-edit:hover,.tf-notice button:hover{background:#254061}
+.tf-config footer button{color:#112037;background:#a2caff;font-weight:600}
+.tf-config footer button:hover{background:#c7dfff}
+.tf-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:136px;overflow:auto;margin:8px 0 12px;overscroll-behavior:contain}
+.tf-results button{text-align:left;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.tf-notice{position:fixed;inset:auto 50% 86px auto;translate:50% 0;z-index:99999;max-width:94vw;width:max-content;padding:12px}
+.tf-light .sd-srv-card{background:linear-gradient(145deg,#243c52ef,#142535e8)}
+.tf-light .sd-hud{background:#162b3bea}
+.tf-light .sd-chapter{--muted:#c0d2e2}
+.tc-ctl .seg{flex-wrap:wrap}
+@media(max-width:580px){
+  .tf-fields label:has(input:not([type=checkbox]),textarea,select){flex-direction:column;align-items:stretch}
+  .tf-config label :is(input:not([type=checkbox]),textarea,select){width:100%}
+  .tf-results{grid-template-columns:1fr}.tf-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tf-config header{font-size:12px}.tf-config :is(input,textarea,select){font-size:16px}
+}
+
+.tf-row button{flex-shrink:0}
+.tf-fields{overflow-x:hidden}
+.tf-config :is(button,input,textarea,select){box-sizing:border-box}
+.tf-config label span{min-width:0;overflow-wrap:anywhere}
