@@ -48,7 +48,7 @@ const footer = h(
   h(
     "a",
     {
-      href: "https://github.com/sanqixy-sudo/" + platform.repo + "/tree/v1.0.0", target: "_blank", rel: "noopener noreferrer",
+      href: "https://github.com/sanqixy-sudo/" + platform.repo + "/tree/v1.0.1", target: "_blank", rel: "noopener noreferrer",
     },
     "Source (AGPL-3.0)",
   ),

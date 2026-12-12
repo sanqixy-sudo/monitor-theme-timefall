@@ -1,8 +1,8 @@
 {
   "name": "Timefall · 时间雨",
   "short": "timefall",
-  "version": "1.0.0",
-  "description": "晴雨双景、细点阵地图、实时吞吐山脊与节点历史。支持中英切换、移动端与音乐控台。",
+  "version": "1.0.1",
+  "description": "《死亡搁浅》风格的沉浸式监控主题。晴雨双景、全球点阵地图、实时吞吐山脊、三网监测与背景音乐。",
   "author": "sanqixy-sudo",
   "url": "https://github.com/sanqixy-sudo/monitor-theme-timefall",
   "config": [
