@@ -1,8 +1,15 @@
 # Timefall · 时间雨 | 极简探针 Monitor
 
+**[在线预览](https://timefall.monitor-themes.pages.dev/)** · [Monitor 官方主题库](https://monitor-themes.pages.dev/) · [下载主题包](https://github.com/sanqixy-sudo/monitor-theme-timefall/releases/latest/download/theme.tar.gz)
+
 ![TIMEFALL · 雨天首页](preview.png)
 
 Timefall 是一款为 [Monitor Hub](https://github.com/monitor-probe/monitor) 打造的《死亡搁浅》风格沉浸式监控主题。保留原面板和采集端，无需改服务、另部署前端或填写 API 地址。
+
+## Timefall 的其他探针版本
+
+- [Komari 版](https://github.com/sanqixy-sudo/komari-theme-timefall) 是 Timefall 最早发布的版本。通过「主题管理」上传 ZIP 安装，可查看 30 天可用率和多线路 Ping 历史。
+- [CF-Server-Monitor 版](https://github.com/sanqixy-sudo/cf-server-monitor-theme-timefall) 在外观设置中填入 `dist` 分支地址即可预览，沿用现有 Worker 和 D1，支持分享单台服务器的详情链接。
 
 ## 安装
 
